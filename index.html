@@ -14,9 +14,8 @@
       min-height: 100vh;
     }
 
-    /* ── HEADER ── */
     header {
-      background: #2d4a3e;
+      background: #1a3a2e;
       color: #fff;
       padding: 18px 32px;
       display: flex;
@@ -26,7 +25,6 @@
     header h1 { font-size: 22px; font-weight: 600; letter-spacing: 0.5px; }
     header span { font-size: 13px; opacity: 0.7; }
 
-    /* ── LAYOUT ── */
     .container {
       max-width: 960px;
       margin: 32px auto;
@@ -36,7 +34,6 @@
       gap: 24px;
     }
 
-    /* ── CARDS ── */
     .card {
       background: #fff;
       border-radius: 12px;
@@ -53,7 +50,6 @@
     }
     .card.full { grid-column: 1 / -1; }
 
-    /* ── BUTTONS ── */
     .btn-group { display: flex; flex-direction: column; gap: 10px; }
 
     button {
@@ -69,21 +65,27 @@
     button:hover { opacity: 0.85; }
     button:active { opacity: 0.7; }
 
-    .btn-primary   { background: #2d4a3e; color: #fff; }
-    .btn-secondary { background: #e8f4ef; color: #2d4a3e; }
+    .btn-primary   { background: #1a3a2e; color: #fff; }
+    .btn-secondary { background: #e8f4ef; color: #1a3a2e; }
     .btn-event     { background: #f0ebe4; color: #5a4a3a; }
     .btn-push      { background: #4a6fa5; color: #fff; }
     .btn-danger    { background: #f5e8e8; color: #8b3a3a; }
+    .btn-seeker    { background: #f0ede8; color: #5a4a3a; }
 
-    button .label { font-size: 11px; font-weight: 400; opacity: 0.75; display: block; margin-top: 2px; }
+    button .label {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.75;
+      display: block;
+      margin-top: 2px;
+    }
 
-    /* ── USER BADGE ── */
     #current-user {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: #e8f4ef;
-      color: #2d4a3e;
+      color: #1a3a2e;
       border-radius: 20px;
       padding: 6px 14px;
       font-size: 13px;
@@ -98,7 +100,6 @@
     #current-user.unidentified { background: #f0ede8; color: #888; }
     #current-user.unidentified .dot { background: #ccc; }
 
-    /* ── LOG ── */
     #log {
       background: #1a1a18;
       color: #a8e6c8;
@@ -117,7 +118,6 @@
     .log-warn    { color: #f0c97a; }
     .log-error   { color: #f08a8a; }
 
-    /* ── STATUS PILL ── */
     .status {
       display: inline-block;
       font-size: 11px;
@@ -127,6 +127,20 @@
     }
     .status.ok  { background: #e8f4ef; color: #2d7a5a; }
     .status.err { background: #f5e8e8; color: #8b3a3a; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e0dbd4;
+      margin: 12px 0;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
@@ -148,30 +162,51 @@
         <span id="user-label">No user identified</span>
       </div>
       <div class="btn-group">
-        <button class="btn-primary" onclick="identifyUser('zp_user_001','Jane Chen','jane.chen@zenpark.demo','Master','Meditation')">
+
+        <p class="section-label">Master Tier</p>
+        <button class="btn-primary"
+          onclick="identifyUser('zp_user_001','Jane Chen','jane.chen@zenpark.demo','Master','Meditation',1450,12)">
           Identify as Jane Chen
           <span class="label">Master · Meditation · £1,450 spend</span>
         </button>
-        <button class="btn-secondary" onclick="identifyUser('zp_user_002','Mark Patel','mark.patel@zenpark.demo','Seeker','Yoga')">
-          Identify as Mark Patel
-          <span class="label">Seeker · Yoga · £89 spend</span>
-        </button>
-        <button class="btn-secondary" onclick="identifyUser('zp_user_003','Sarah Mills','sarah.mills@zenpark.demo','Practitioner','Breathwork')">
-          Identify as Sarah Mills
-          <span class="label">Practitioner · Breathwork · £620 spend</span>
-        </button>
-        <button class="btn-secondary" onclick="identifyUser('zp_user_004','Tom Reid','tom.reid@zenpark.demo','Seeker','Yoga')">
-          Identify as Tom Reid
-          <span class="label">Seeker · Yoga · £210 spend</span>
-        </button>
-        <button class="btn-secondary" onclick="identifyUser('zp_user_005','Priya Sharma','priya.sharma@zenpark.demo','Master','Meditation')">
+        <button class="btn-primary"
+          onclick="identifyUser('zp_user_005','Priya Sharma','priya.sharma@zenpark.demo','Master','Meditation',2100,18)">
           Identify as Priya Sharma
           <span class="label">Master · Meditation · £2,100 spend</span>
         </button>
+
+        <hr class="divider">
+        <p class="section-label">Practitioner Tier</p>
+        <button class="btn-secondary"
+          onclick="identifyUser('zp_user_003','Sarah Mills','sarah.mills@zenpark.demo','Practitioner','Breathwork',620,5)">
+          Identify as Sarah Mills
+          <span class="label">Practitioner · Breathwork · £620 spend — Lapsed 78d</span>
+        </button>
+
+        <hr class="divider">
+        <p class="section-label">Seeker Tier</p>
+        <button class="btn-seeker"
+          onclick="identifyUser('zp_user_002','Mark Patel','mark.patel@zenpark.demo','Seeker','Yoga',89,1)">
+          Identify as Mark Patel
+          <span class="label">Seeker · Yoga · £89 spend</span>
+        </button>
+        <button class="btn-seeker"
+          onclick="identifyUser('zp_user_004','Tom Reid','tom.reid@zenpark.demo','Seeker','Yoga',210,2)">
+          Identify as Tom Reid
+          <span class="label">Seeker · Yoga · £210 spend</span>
+        </button>
+        <button class="btn-seeker"
+          onclick="identifyUser('zp_user_006','Alex Johnson','alex.johnson@zenpark.demo','Seeker','Yoga',0,0)">
+          Identify as Alex Johnson
+          <span class="label">Seeker · Yoga · £0 spend — Clean cart abandoner</span>
+        </button>
+
+        <hr class="divider">
         <button class="btn-danger" onclick="clearUser()">
           Clear user session
           <span class="label">Resets to anonymous</span>
         </button>
+
       </div>
     </div>
 
@@ -196,8 +231,8 @@
           <span class="label">Triggers completion + upsell Canvas</span>
         </button>
         <button class="btn-event" onclick="fireMembershipUpgraded()">
-          ⭐ Membership Upgraded
-          <span class="label">API-triggered Canvas simulation</span>
+          ⭐ Membership Upgraded → Practitioner
+          <span class="label">Simulates API-triggered Canvas</span>
         </button>
         <button class="btn-event" onclick="fireClassBooked()">
           📅 Studio Class Booked
@@ -210,7 +245,7 @@
     <div class="card">
       <h2>Web Push</h2>
       <p style="font-size:13px;color:#777;margin-bottom:14px;">
-        Register this browser for push notifications. Identify a user first, then request permission.
+        Identify a user first, then request push permission.
       </p>
       <div class="btn-group">
         <button class="btn-push" onclick="requestPush()">
@@ -245,7 +280,7 @@
 </div>
     </div>
 
-  </div><!-- /container -->
+  </div>
 
   <!-- ── BRAZE WEB SDK ── -->
   <script src="https://js.appboycdn.com/web-sdk/5.3/braze.min.js"></script>
@@ -254,8 +289,8 @@
     // ════════════════════════════════════════════
     //  CONFIG — REPLACE THESE TWO VALUES
     // ════════════════════════════════════════════
-    const BRAZE_API_KEY  = '50b60042-01dc-4bde-8b38-c55fa214959e';
-    const BRAZE_ENDPOINT = 'sdk.fra-01.braze.eu';  // e.g. sdk.iad-01.braze.com
+    const BRAZE_API_KEY  = 'YOUR_WEB_APP_API_KEY_HERE';
+    const BRAZE_ENDPOINT = 'YOUR_SDK_ENDPOINT_HERE';
     // ════════════════════════════════════════════
 
     // ── LOGGING ──
@@ -269,7 +304,6 @@
       logEl.scrollTop = logEl.scrollHeight;
     }
 
-    // ── STATUS HELPERS ──
     function setStatus(id, ok, label) {
       const el = document.getElementById(id);
       el.className = 'status ' + (ok ? 'ok' : 'err');
@@ -279,14 +313,14 @@
     // ── INIT ──
     try {
       braze.initialize(BRAZE_API_KEY, {
-        baseUrl:                    BRAZE_ENDPOINT,
-        enableLogging:              true,
+        baseUrl:                     BRAZE_ENDPOINT,
+        enableLogging:               true,
         allowUserSuppliedJavascript: true,
-        serviceWorkerLocation:      '/zenpark-demo/service-worker.js'
+        serviceWorkerLocation:       '/zenpark-demo/service-worker.js'
       });
       braze.openSession();
-      setStatus('status-init',    true,  'yes');
-      setStatus('status-session', true,  'open');
+      setStatus('status-init',    true, 'yes');
+      setStatus('status-session', true, 'open');
       log('Braze SDK initialised ✓', 'success');
       log('Session opened ✓', 'success');
     } catch(e) {
@@ -296,31 +330,29 @@
     // ── IDENTIFY USER ──
     let currentUserId = null;
 
-    function identifyUser(id, name, email, tier, practice) {
+    function identifyUser(id, name, email, tier, practice, spend, courses) {
       braze.changeUser(id);
 
-      // Set user attributes
       const user = braze.getUser();
       const [firstName, ...rest] = name.split(' ');
       user.setFirstName(firstName);
       user.setLastName(rest.join(' '));
       user.setEmail(email);
-      user.setCustomUserAttribute('membership_tier',      tier);
-      user.setCustomUserAttribute('preferred_practice',   practice);
-      user.setCustomUserAttribute('is_subscriber',        tier !== 'Seeker');
-      user.setCustomUserAttribute('courses_completed',
-        tier === 'Master' ? 12 : tier === 'Practitioner' ? 5 : 1);
+      user.setCustomUserAttribute('membership_tier',    tier);
+      user.setCustomUserAttribute('preferred_practice', practice);
+      user.setCustomUserAttribute('total_spend',        spend);
+      user.setCustomUserAttribute('is_subscriber',      tier !== 'Seeker');
+      user.setCustomUserAttribute('courses_completed',  courses);
 
       currentUserId = id;
 
-      // Update badge
       const badge = document.getElementById('current-user');
       badge.className = '';
       badge.innerHTML = `<span class="dot"></span><span id="user-label">${name} (${id})</span>`;
 
       setStatus('status-user', true, 'yes');
       log(`User identified: ${name} (${id})`, 'success');
-      log(`  Attributes set: membership_tier=${tier}, preferred_practice=${practice}`, 'info');
+      log(`  tier=${tier} · practice=${practice} · spend=£${spend}`, 'info');
     }
 
     function clearUser() {
@@ -333,7 +365,7 @@
       log('User session cleared — anonymous', 'warn');
     }
 
-    // ── CUSTOM EVENTS ──
+    // ── REQUIRE USER HELPER ──
     function requireUser() {
       if (!currentUserId) {
         log('⚠ Identify a user first before firing events', 'warn');
@@ -342,6 +374,7 @@
       return true;
     }
 
+    // ── CUSTOM EVENTS ──
     function fireCartAbandoned() {
       if (!requireUser()) return;
       braze.logCustomEvent('cart_abandoned', {
@@ -381,10 +414,10 @@
     function fireCourseCompleted() {
       if (!requireUser()) return;
       braze.logCustomEvent('course_completed', {
-        course_name:     'Beginner Yoga Series',
-        course_type:     'Yoga',
-        completion_pct:  100,
-        duration_days:   21
+        course_name:    'Beginner Yoga Series',
+        course_type:    'Yoga',
+        completion_pct: 100,
+        duration_days:  21
       });
       log('Event fired: course_completed', 'success');
       log('  course: Beginner Yoga Series · 100% complete', 'info');
@@ -393,11 +426,10 @@
     function fireMembershipUpgraded() {
       if (!requireUser()) return;
       braze.logCustomEvent('membership_upgraded', {
-        new_tier:      'Practitioner',
-        previous_tier: 'Seeker',
+        new_tier:       'Practitioner',
+        previous_tier:  'Seeker',
         points_balance: 1200
       });
-      // Also update the attribute on the profile
       braze.getUser().setCustomUserAttribute('membership_tier', 'Practitioner');
       log('Event fired: membership_upgraded → Practitioner', 'success');
       log('  Profile attribute membership_tier updated', 'info');
@@ -408,7 +440,7 @@
       braze.logCustomEvent('class_booked', {
         class_name:      'Morning Vinyasa Flow',
         studio_location: 'London',
-        class_date:      '2025-02-10',
+        class_date:      '2026-08-10',
         instructor:      'James Okafor',
         spots_remaining: 3
       });
@@ -425,7 +457,7 @@
           setStatus('status-push', true, 'yes');
           document.getElementById('push-label').textContent = 'granted ✓';
           log('Push permission GRANTED — token registered in Braze ✓', 'success');
-          log('  Check user profile in Braze → Engagement tab', 'info');
+          log('  Check user profile → Engagement tab', 'info');
         },
         () => {
           document.getElementById('push-label').textContent = 'denied';
@@ -436,9 +468,9 @@
 
     function checkPushStatus() {
       const state = Notification.permission;
-      const colours = { granted: 'success', denied: 'error', default: 'warn' };
+      const types = { granted: 'success', denied: 'error', default: 'warn' };
       document.getElementById('push-label').textContent = state;
-      log(`Push permission state: ${state}`, colours[state] || 'info');
+      log(`Push permission state: ${state}`, types[state] || 'info');
     }
 
   </script>
