@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zenpark</title>
+  <title>Zenpark - Dashboard</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -363,7 +363,9 @@
     }
 
     // ── IDENTIFY USER ──
-    let currentUserId = null;
+    let currentUserId   = null;
+    let currentUserTier = null;
+    let currentUserName = null;
 
     function identifyUser(id, name, email, tier, practice, spend, courses) {
       braze.changeUser(id);
@@ -379,7 +381,9 @@
       user.setCustomUserAttribute('is_subscriber',      tier !== 'Seeker');
       user.setCustomUserAttribute('courses_completed',  courses);
 
-      currentUserId = id;
+      currentUserId   = id;
+      currentUserTier = tier;
+      currentUserName = firstName;
 
       const badge = document.getElementById('current-user');
       badge.className = '';
@@ -511,13 +515,22 @@
 
     function openCourseListing() {
       if (!currentUserId) {
-        log('Identify a user first before browsing courses', 'warn');
+        log('⚠ Identify a user first before browsing courses', 'warn');
         document.getElementById('nav-status').textContent = 'Identify a user first.';
         return;
       }
-      // Replace with your actual Braze landing page URL after creating it
-      const listingUrl = 'https://8074ab59-e421-4c1b-8cbc-b8c7ed89357f.eu01.ldpgs.eu/zo35d';
-      log('Opening Zenpark course listing...', 'info');
+      const baseUrl    = 'https://8074ab59-e421-4c1b-8cbc-b8c7ed89357f.eu01.ldpgs.eu/zo35d';
+
+      // Pass user context as URL params so landing page can personalise
+      // even when not arriving via Braze email landing_page_url
+      const params = new URLSearchParams({
+        uid:  currentUserId,
+        tier: currentUserTier || 'Seeker',
+        name: currentUserName || 'there'
+      });
+
+      const listingUrl = baseUrl + '?' + params.toString();
+      log('Opening Zenpark course listing for ' + currentUserId + '...', 'info');
       document.getElementById('nav-status').textContent = 'Opening course listing...';
       window.open(listingUrl, '_blank');
     }
